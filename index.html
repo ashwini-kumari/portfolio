@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashwini Kumari | Portfolio</title>
+
+<style>
+
+/* ==========================
+   GLOBAL STYLES
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    background:#050816;
+    color:white;
+    line-height:1.6;
+    overflow-x:hidden;
+}
+
+/* Gradient Background Glow */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,#9333ea55,#3b82f655,transparent);
+    top:-150px;
+    right:-150px;
+    z-index:-1;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,#2563eb44,#7c3aed33,transparent);
+    bottom:-150px;
+    left:-150px;
+    z-index:-1;
+}
+
+section{
+    padding:90px 10%;
+}
+
+.section-title{
+    font-size:2.3rem;
+    margin-bottom:30px;
+    text-align:center;
+    color:#c4b5fd;
+}
+
+/* ==========================
+   NAVBAR
+========================== */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    background:rgba(5,8,22,0.9);
+    backdrop-filter:blur(12px);
+    padding:15px 8%;
+    z-index:1000;
+}
+
+.nav-container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.4rem;
+    font-weight:bold;
+    color:#a78bfa;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#8b5cf6;
+}
+
+/* ==========================
+   HERO SECTION
+========================== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:3.6rem;
+    margin-bottom:15px;
+}
+
+.highlight{
+    background:linear-gradient(90deg,#8b5cf6,#3b82f6);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero h2{
+    color:#d1d5db;
+    margin-bottom:15px;
+    font-weight:400;
+}
+
+.tagline{
+    color:#94a3b8;
+    font-size:1.15rem;
+    margin-bottom:35px;
+}
+
+.buttons{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:12px 24px;
+    border-radius:30px;
+    text-decoration:none;
+    color:white;
+    transition:0.4s;
+}
+
+.primary{
+    background:linear-gradient(45deg,#7c3aed,#2563eb);
+}
+
+.secondary{
+    border:1px solid #7c3aed;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* ==========================
+   CARD STYLE
+========================== */
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    border-radius:20px;
+    padding:25px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* ==========================
+   ABOUT
+========================== */
+
+.about-text{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    color:#d1d5db;
+    font-size:1.05rem;
+}
+
+/* ==========================
+   EDUCATION
+========================== */
+
+.education-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+/* ==========================
+   SKILLS
+========================== */
+
+.skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.skill{
+    text-align:center;
+}
+
+/* ==========================
+   PROJECTS
+========================== */
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:25px;
+}
+
+.project-btn{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(45deg,#7c3aed,#2563eb);
+    padding:10px 18px;
+    border-radius:25px;
+}
+
+/* ==========================
+   CREATIVE GALLERY
+========================== */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.placeholder{
+    height:230px;
+    border-radius:20px;
+    background:linear-gradient(
+        135deg,
+        #111827,
+        #312e81,
+        #1e3a8a
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#cbd5e1;
+    transition:0.4s;
+}
+
+.placeholder:hover{
+    transform:scale(1.03);
+}
+
+/* ==========================
+   GOALS
+========================== */
+
+.goals{
+    max-width:900px;
+    margin:auto;
+}
+
+.goals ul{
+    margin-top:10px;
+    padding-left:25px;
+}
+
+/* ==========================
+   CONTACT
+========================== */
+
+.contact-box{
+    text-align:center;
+}
+
+.contact-links{
+    margin-top:20px;
+}
+
+.contact-links a{
+    display:inline-block;
+    margin:10px;
+    color:white;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:30px;
+    background:linear-gradient(45deg,#7c3aed,#2563eb);
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#94a3b8;
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+
+.fade{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+.nav-links{
+    gap:12px;
+    font-size:0.9rem;
+}
+
+.section-title{
+    font-size:1.8rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ==========================
+     NAVIGATION
+========================== -->
+
+<nav>
+    <div class="nav-container">
+        <div class="logo">Ashwini Kumari</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#creative">Creative Corner</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<!-- ==========================
+     HOME
+========================== -->
+
+<section id="home" class="hero">
+    <div class="hero-content fade">
+
+        <h1>
+            Hello, I'm
+            <span class="highlight">Ashwini Kumari</span>
+        </h1>
+
+        <h2>
+            First-Year Mathematics and Computing Student
+        </h2>
+
+        <p class="tagline">
+            Learning, Creating and Exploring Technology.
+        </p>
+
+        <div class="buttons">
+            <a href="#about" class="btn primary">
+                About Me
+            </a>
+
+            <a href="#projects" class="btn secondary">
+                View My Projects
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ==========================
+     ABOUT
+========================== -->
+
+<section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <div class="card about-text fade">
+
+        <p>
+            Hello! I am Ashwini Kumari, a first-year B.Tech student in
+            Mathematics and Computing. I am currently exploring the
+            exciting world of technology, creativity and innovation.
+            As a beginner, I enjoy learning new concepts, solving
+            challenges and discovering how technology can be used to
+            create useful and meaningful solutions.
+            <br><br>
+            Beyond academics, I enjoy drawing, sketching, creative
+            writing and artistic activities. I believe continuous
+            learning, curiosity and creativity are important qualities
+            for personal and professional growth, and I look forward
+            to building new skills and opportunities throughout my
+            engineering journey.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     EDUCATION
+========================== -->
+
+<section id="education">
+
+    <h2 class="section-title">Education</h2>
+
+    <div class="education-grid fade">
+
+        <div class="card">
+            <h3>Class 10 (CBSE)</h3>
+            <p>Percentage: <strong>94.2%</strong></p>
+        </div>
+
+        <div class="card">
+            <h3>Class 12 (CBSE)</h3>
+            <p>PCM Stream</p>
+            <p>Percentage: <strong>71.2%</strong></p>
+        </div>
+
+        <div class="card">
+            <h3>B.Tech</h3>
+            <p>Mathematics and Computing</p>
+            <p>Currently Pursuing</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     SKILLS
+========================== -->
+
+<section id="skills">
+
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid fade">
+
+        <div class="card skill">Creative Thinking</div>
+        <div class="card skill">Drawing & Sketching</div>
+        <div class="card skill">Creative Writing</div>
+        <div class="card skill">Craft & Artistic Skills</div>
+        <div class="card skill">Willingness To Learn</div>
+        <div class="card skill">Developing Problem-Solving Skills</div>
+
+    </div>
+
+    <br><br>
+
+    <h2 class="section-title">Currently Learning</h2>
+
+    <div class="card fade">
+
+        <p>
+            This section is intentionally left open so new technologies
+            and programming languages can be added as learning progresses.
+        </p>
+
+        <br>
+
+        <ul>
+            <li>Add C here in future</li>
+            <li>Add C++ here in future</li>
+            <li>Add Java here in future</li>
+            <li>Add Python here in future</li>
+            <li>Add HTML here in future</li>
+            <li>Add CSS here in future</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     PROJECTS
+========================== -->
+
+<section id="projects">
+
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-grid fade">
+
+        <div class="card">
+
+            <h3>🚗 Car Game</h3>
+
+            <p>
+                A beginner web development project created as part of
+                my learning journey. This project demonstrates my
+                interest in building interactive web experiences and
+                exploring practical applications of technology.
+            </p>
+
+            <a class="project-btn"
+               href="https://ashwini-kumari.github.io/cargame/"
+               target="_blank">
+                Live Project
+            </a>
+
+            <a class="project-btn"
+               href="https://github.com/ashwini-kumari"
+               target="_blank">
+                GitHub
+            </a>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>🤖 AI for Youth Project</h3>
+
+            <p>
+                Upcoming Project.
+                Project description, screenshots,
+                implementation details and GitHub repository
+                can be added here after completion.
+            </p>
+
+            <p style="margin-top:12px;color:#a5b4fc;">
+                Status: In Progress
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     CREATIVE CORNER
+========================== -->
+
+<section id="creative">
+
+    <h2 class="section-title">Creative Corner</h2>
+
+    <div class="gallery fade">
+
+        <div class="placeholder">
+            Pencil Sketch Placeholder
+        </div>
+
+        <div class="placeholder">
+            Artwork Placeholder
+        </div>
+
+        <div class="placeholder">
+            Craft Work Placeholder
+        </div>
+
+        <div class="placeholder">
+            Creative Project Placeholder
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     GOALS
+========================== -->
+
+<section id="goals">
+
+    <h2 class="section-title">Goals</h2>
+
+    <div class="card goals fade">
+
+        <ul>
+            <li>Learn programming fundamentals and modern technologies.</li>
+            <li>Develop useful and impactful projects.</li>
+            <li>Strengthen technical and problem-solving skills.</li>
+            <li>Explore emerging fields in technology.</li>
+            <li>Build a strong foundation in Mathematics and Computing.</li>
+            <li>Continue growing creatively and professionally.</li>
+        </ul>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     CONTACT
+========================== -->
+
+<section id="contact">
+
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="card contact-box fade">
+
+        <p>
+            Feel free to connect with me and follow my learning journey.
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:ashwinikumari636@gmail.com">
+                Email
+            </a>
+
+            <a href="https://github.com/ashwini-kumari"
+               target="_blank">
+                GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/ashwini-kumari-a96b48417"
+               target="_blank">
+                LinkedIn
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Ashwini Kumari | Mathematics & Computing Student
+</footer>
+
+<script>
+
+/* ==================================
+   SCROLL ANIMATION
+================================== */
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".fade").forEach(el=>{
+    observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
